@@ -1,0 +1,133 @@
+@import "tailwindcss";
+
+/*
+  The look: a dojo in the evening. Dark wood, paper-screen panels with a red seal, red for titles and main buttons, gold
+  for points. The token names match the other PLTL games so shared pieces keep working.
+*/
+@theme {
+  --color-board: #1a1210;      /* dark wood */
+  --color-card: #261b17;
+  --color-panel: #33241f;      /* inputs, rows inside panels */
+  --color-hover: #40302a;
+  --color-line: #5a4237;
+  --color-ink: #f5ede1;
+  --color-muted: #c4b09d;
+  --color-accent: #ef4444;     /* red: main buttons, titles */
+  --color-accent-soft: #3d1a17;
+  --color-on-accent: #ffffff;
+  --color-spike: #f5c26b;      /* points */
+  --color-fire: #e8590c;
+  --color-info: #74c0fc;
+  --color-ok: #69db7c;
+  --color-ok-soft: #173a22;
+  --color-bad: #ff8787;
+  --color-bad-soft: #3d1717;
+  --color-warn: #ffd43b;
+  --color-warn-soft: #3a2f0d;
+  --font-display: "Kanit", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--color-board);
+  color: var(--color-ink);
+}
+
+/* Dark wood floorboards with lantern light from above */
+.lab-bg {
+  background-color: var(--color-board);
+  background-image:
+    radial-gradient(ellipse at 50% -10%, rgb(245 194 107 / 0.16), transparent 55%),
+    repeating-linear-gradient(90deg, rgb(0 0 0 / 0.18) 0 2px, transparent 2px 120px),
+    linear-gradient(#21160f, #1a1210 60%, #130d0b);
+  background-attachment: fixed;
+}
+
+/* A paper-screen panel with a red seal when "pinned" */
+.paper {
+  position: relative;
+  background: var(--color-card);
+  border: 1px solid var(--color-line);
+  box-shadow: inset 0 0 0 3px rgb(245 237 225 / 0.04), 0 14px 34px rgb(0 0 0 / 0.5);
+}
+.pinned::before {
+  content: "";
+  position: absolute;
+  top: -11px;
+  left: calc(50% - 11px);
+  width: 22px;
+  height: 22px;
+  border-radius: 4px;
+  background: #dc2626;
+  box-shadow: 0 3px 6px rgb(0 0 0 / 0.45);
+  transform: rotate(45deg);
+}
+
+/* The "BLACK BELT" stamp: a red seal */
+.stamp {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #fff;
+  background: #dc2626;
+  border-radius: 6px;
+  padding: 0.05em 0.6em;
+  transform: rotate(-3deg);
+}
+@keyframes stamp-in {
+  0% { transform: rotate(-3deg) scale(1.8); opacity: 0; }
+  60% { transform: rotate(-3deg) scale(0.94); opacity: 1; }
+  100% { transform: rotate(-3deg) scale(1); opacity: 1; }
+}
+.stamp-in { animation: stamp-in 0.4s ease-out both; }
+
+.tag {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #fff;
+  background: #dc2626;
+  border-radius: 4px;
+  padding: 0.1em 0.6em;
+}
+
+/* Title lettering */
+.gilded {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+/* The fighter, ready */
+@keyframes ready { 0%, 100% { transform: translate(96px, 108px); } 50% { transform: translate(96px, 106px); } }
+.ready { animation: ready 1.4s ease-in-out infinite; }
+
+/* Math stays readable on the dark background */
+.katex { color: inherit; }
+
+/* A wrong try: the panel shakes */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  50% { transform: translateX(5px); }
+  75% { transform: translateX(-3px); }
+}
+.shake { animation: shake 0.35s ease-in-out; }
+@keyframes pop {
+  0% { transform: scale(0.85); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+.pop { animation: pop 0.3s ease-out both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .stamp-in, .shake, .pop, .ready { animation: none; }
+}
+
+/* Bigger screens (projectors, big monitors): everything a little larger so it reads from the back of the room. */
+@media (min-width: 1600px) { html { font-size: 106.25%; } }
+@media (min-width: 1900px) { html { font-size: 112.5%; } }
