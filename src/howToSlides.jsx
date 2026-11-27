@@ -40,12 +40,12 @@ export const SLIDES = [
   },
   {
     title: 'The belts',
-    text: 'White (power rule), yellow (exponentials and logs), orange (product), green (quotient), blue (chain), purple (trig and inverse trig), and the optional brown (implicit differentiation) and black (everything at once).',
+    text: 'White (power rule), yellow (exponentials and logs), orange (product), green (quotient), blue (chain), purple (trig and inverse trig), brown (implicit differentiation) and black (everything at once).',
     art: (
       <Panel>
         <ol className="space-y-1 text-base">
           <li>⚪ <b>Power rule</b></li><li>🟡 <b>Exponentials and logs</b></li><li>🟠 <b>Product rule</b></li><li>🟢 <b>Quotient rule</b></li>
-          <li>🔵 <b>Chain rule</b></li><li>🟣 <b>Trig and inverse trig</b></li><li>🟤 <b>Implicit</b> <span className="text-muted">(optional)</span></li><li>⚫ <b>Black belt</b> <span className="text-muted">(optional)</span></li>
+          <li>🔵 <b>Chain rule</b></li><li>🟣 <b>Trig and inverse trig</b></li><li>🟤 <b>Implicit</b></li><li>⚫ <b>Black belt</b></li>
         </ol>
       </Panel>
     ),

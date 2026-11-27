@@ -12,12 +12,12 @@ rounds are cleared.
 4. **Green: the quotient rule.**
 5. **Blue: the chain rule.**
 6. **Purple: trig and inverse trig:** sin, cos, tan, sec, csc, arctan, arcsin.
-7. **Brown: implicit differentiation** (optional): dy/dx at points on a circle, xy = k, and a tilted ellipse.
-8. **Black: everything at once** (optional): rules combined, and logarithmic differentiation (xˣ).
+7. **Brown: implicit differentiation:** dy/dx at points on a circle, xy = k, and a tilted ellipse.
+8. **Black: everything at once:** rules combined, and logarithmic differentiation (xˣ).
 
 **Derivatives are typed the way they'd be written** ("6x^2 + cos(x)", "e^(2x)", "x^x(ln x + 1)"), with a live preview
 that writes the typed math out, so a missing parenthesis is caught before sending. The server checks the answer by
-trying it at several x values against the true derivative, so **any equivalent form counts**: students don't have to
+trying it at several x values against the true derivative, so **any equivalent form counts:** students don't have to
 simplify. Number answers can be fractions ("4/3"). Common slips get their own feedback: the product of the derivatives,
 the quotient rule's order switched, a missing inner derivative, cos x′ = +sin x, the power rule on aˣ, typing the
 function back.
